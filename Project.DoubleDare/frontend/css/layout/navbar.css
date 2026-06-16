@@ -1,0 +1,306 @@
+/* =========================
+   Navbar Wrapper
+   غلاف شريط التنقل
+   Navbar Container Wrapper
+   ========================= */
+#navbar {
+  position: fixed;    /* ثبت في الأعلى / Fixed at top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;      /* فوق كل العناصر / Above all elements */
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  
+  /* أنيميشن دخول النافبار من النص للحواف / Navbar entrance animation */
+  opacity: 0;
+  transform: translateY(-100%);
+  animation: navbarEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.1s;
+}
+
+/* تعريف حركة دخول النافبار / Navbar entrance animation keyframes */
+@keyframes navbarEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);  /* يبدأ مخفياً خارج الشاشة من فوق / Starts hidden above screen */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);      /* يستقر في مكانه الطبيعي / Settles in normal position */
+  }
+}
+
+/* =========================
+   Navbar Container
+   الحاوية الداخلية - شكل الكبسولة
+   Inner Container - Capsule Shape
+   ========================= */
+.navbar-container {
+  max-width: 1200px;           /* أقصى عرض / Max width */
+  margin: 0 auto;              /* توسيط / Centered */
+  padding: 12px 30px;
+  
+  /*  Glass effect */
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;         /* كبسولة / Capsule shape */
+  
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  
+  /* ترتيب أفقي / Horizontal layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+}
+
+/* =========================
+   Logo
+   شعار الموقع
+   Site Logo
+   ========================= */
+.logo img {
+  height: 70px;
+  width: auto;
+  flex-shrink: 0;     /* يمنع التصغير / Prevents shrinking */
+}
+
+/* =========================
+   Navigation Links (Desktop)
+   روابط التنقل (شاشات كبيرة)
+   Navigation Links (Large Screens)
+   ========================= */
+.nav-links {
+  display: flex;
+  gap: 2rem;          /* مسافة بين الروابط / Gap between links */
+  flex: 1;
+  justify-content: center;
+}
+
+/* تنسيق الرابط الواحد / Single link style */
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #ffffff;
+  opacity: 0.8;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+/* الخط السفلي / Underline effect */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+/* عند المرور بالماوس / On hover */
+.nav-links a:hover {
+  opacity: 1;
+  color: var(--accent-color);
+  text-shadow: 
+    0 0 8px var(--accent-color), 
+    0 0 20px var(--accent-color);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   Language Toggle Button
+   زر تبديل اللغة (عربي/إنجليزي)
+   Language Switch Button (Arabic/English)
+   ========================= */
+.lang-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* الدائرة جوا الزرار / Circle inside button */
+.lang-circle {
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* أيقونة الكرة الأرضية / Globe icon */
+.globe-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+/* عند المرور على زر اللغة / Hover on language button */
+.lang-toggle:hover .lang-circle {
+  border-color: var(--accent-color);
+  background: rgba(40, 40, 40, 0.95);
+}
+
+.lang-toggle:hover .globe-icon {
+  transform: scale(1.1);
+}
+
+/* =========================
+   Hamburger Menu Button (Mobile Only)
+   زر القائمة (يظهر فقط في الموبايل)
+   Hamburger Button (Mobile Only)
+   ========================= */
+.hamburger {
+  display: none;           /* مخفي في الشاشات الكبيرة / Hidden on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+/* الخطوط الثلاثة / Three lines */
+.hamburger-line {
+  width: 100%;
+  height: 3px;
+  background: var(--text-color);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* شكل X عندما تكون القائمة مفتوحة / X shape when menu is open */
+.hamburger.active .hamburger-line:nth-child(1) {
+  transform: translateY(9.5px) rotate(45deg);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+  transform: translateY(-9.5px) rotate(-45deg);
+}
+
+/* =========================
+   Mobile Responsive
+   التجاوب مع شاشات الموبايل (أقل من 768px)
+   Mobile Screens (Less than 768px)
+   ========================= */
+@media (max-width: 768px) {
+  
+  /* تصغير حجم النافبار / Smaller navbar */
+  .navbar-container {
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin: 10px;
+  }
+  
+  /* تصغير حجم اللوجو / Smaller logo */
+  .logo img {
+    height: 40px;
+  }
+  
+  /* تصغير حجم زر اللغة / Smaller language button */
+  .lang-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  
+  /* إظهار زر الهامبرغر في الموبايل / Show hamburger on mobile */
+  .hamburger {
+    display: flex;
+  }
+  
+  /* القائمة المنزلقة (تظهر من اليمين) / Sliding menu (from right) */
+  .nav-links {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: -100%;               /* مخفية خارج الشاشة / Hidden off-screen */
+    width: 70%;
+    max-width: 280px;
+    height: 100vh;              /* طول الشاشة بالكامل / Full screen height */
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    flex-direction: column;     /* رأسية / Vertical */
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transition: right 0.3s ease;  /* حركة انزلاق / Sliding animation */
+    z-index: 1000;
+    margin: 0;
+    padding: 2rem;
+  }
+  
+  /* القائمة عندما تكون مفتوحة / Menu when open */
+  .nav-links.active {
+    right: 0;
+  }
+  
+  /* تنسيق الروابط داخل القائمة المنزلقة / Links inside sliding menu */
+  .nav-links a {
+    font-size: 1.2rem;
+    padding: 0.5rem;
+  }
+}
+
+/* =========================
+   منع التمرير في الخلفية عندما تكون القائمة مفتوحة
+   Prevent background scrolling when menu is open
+   ========================= */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* =========================
+   Navbar Scrolled State
+   حالة النافبار بعد التمرير
+   ========================= */
+#navbar.scrolled {
+  padding: 8px 0;
+}
+
+#navbar.scrolled .navbar-container {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+#navbar.scrolled .logo img {
+  height: 50px;
+  transition: height 0.3s ease;
+}
+
+#navbar.scrolled .nav-links a {
+  font-size: 0.9rem;
+}
+
+#navbar.scrolled .lang-toggle {
+  width: 38px;
+  height: 38px;
+}

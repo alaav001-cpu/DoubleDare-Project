@@ -1,0 +1,250 @@
+/* =========================
+Footer — DoubleDare
+تصميم الفوتر 
+========================= */
+#footer {
+  background: var(--bg-color);
+  padding: 64px 0 32px;
+  width: 100%;
+  border-top: 1px solid color-mix(in srgb, var(--accent-color) 15%, transparent);
+}
+
+.footer-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ─── TOP SECTION ─── */
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: none;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.footer-logo span {
+  color: var(--accent-color);
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.footer-logo:hover {
+  opacity: 0.85;
+}
+
+.footer-tagline {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--text-color) 35%, transparent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ─── DIVIDER ─── */
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent-color) 30%, transparent) 30%,
+    color-mix(in srgb, var(--accent-color) 30%, transparent) 70%,
+    transparent
+  );
+  margin: 0 0 40px;
+}
+
+/* ─── COLUMNS (Desktop - 3 columns, equal width) ─── */
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-col-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-col-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  flex-shrink: 0;
+}
+
+/* ─── LINKS ─── */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--text-color) 50%, transparent);
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+  padding-left: 6px;
+}
+
+.footer-links a.active {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* ─── CONTACT ─── */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: color-mix(in srgb, var(--accent-color) 60%, transparent);
+}
+
+.footer-contact a,
+.footer-contact span {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--text-color) 50%, transparent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+  color: var(--accent-color);
+}
+
+/* ─── SOCIAL ICONS ─── */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 25%, transparent);
+  background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  color: color-mix(in srgb, var(--text-color) 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.social-btn:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--bg-color);
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ─── BOTTOM ─── */
+.footer-bottom {
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--text-color) 20%, transparent);
+  letter-spacing: 1px;
+}
+
+/* =========================
+   TABLET (max-width: 900px)
+   ========================= */
+@media (max-width: 900px) {
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+/* =========================
+   MOBILE (max-width: 600px)
+   ========================= */
+@media (max-width: 600px) {
+  #footer {
+    padding: 48px 0 24px;
+  }
+
+  .footer-inner {
+    padding: 0 24px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;    /* عمود واحد */
+    gap: 32px;
+  }
+
+  .footer-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-col-title::before {
+    display: none;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  .footer-contact li {
+    justify-content: center;
+  }
+
+  .footer-links a:hover {
+    padding-left: 0;
+  }
+}

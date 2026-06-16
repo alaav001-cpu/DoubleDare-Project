@@ -1,0 +1,70 @@
+/* =========================
+   CSS Reset
+   إعادة تعيين المتصفح
+========================= */
+
+/* Global Reset
+   إعادة تعيين عامة */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HTML & Body Base
+   أساسيات HTML و Body */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* Media & Interactive Elements
+   الوسائط والعناصر التفاعلية */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+/* =========================
+   Global Container
+   الحاوية العامة للتخطيط
+========================= */
+.container {
+  /* Center & Limit Width
+     توسيط وتحديد العرض الأقصى */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}

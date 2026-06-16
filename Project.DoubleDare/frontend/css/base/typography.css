@@ -1,0 +1,31 @@
+/* =========================
+   Typography
+   تنسيق الخطوط
+========================= */
+
+/* Headings
+   العناوين */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+/* Body Text
+   النصوص العادية */
+p, span, li, input, button, select {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Utility Classes
+   كلاسات مساعدة */
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent-color); }

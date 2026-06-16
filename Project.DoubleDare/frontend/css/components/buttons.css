@@ -1,0 +1,98 @@
+/* =========================
+   Buttons Component
+   ملف الأزرار
+========================= */
+
+/* ─────────────────────────────────────────
+   WHERE DOES THIS FILE GO?
+   الملف ده بيتحط فين؟
+
+   📁 css/components/buttons.css
+   ويتـ import في main.css جوا:
+   @import url("./components/buttons.css");
+
+   الـ components ملفات بيتعاد استخدامها
+   في أكتر من مكان في الموقع
+   زي: أزرار، كارد، فورم
+───────────────────────────────────────── */
+
+/* =========================
+   CTA Button (Main)
+   الزرار الرئيسي
+========================= */
+
+/* ─────────────────────────────────────────
+   HOW IT WORKS / كيف يشتغل
+
+   الـ .cta و .cta-btn class موجودة في HTML على زرار الـ Hero
+   لكن ممكن نستخدمها في أي مكان تاني في الموقع
+   ليها 3 حالات: عادي → hover → active (ضغط)
+───────────────────────────────────────── */
+
+.cta,
+.cta-btn {
+
+  /* Size & Shape
+     الحجم والشكل */
+  padding: 16px 40px;
+  border-radius: 50px;
+
+  /* Dynamic Color from Theme
+     لون ديناميكي من النكهة */
+  background: var(--primary);
+  color: #000;
+
+  /* Text Style
+     شكل النص */
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  /* Glow Shadow
+     ظل متوهج */
+  box-shadow: 0 0 20px var(--glow);
+
+  /* Smooth Transitions
+     انتقالات ناعمة */
+  transition: var(--transition);
+
+  /* No Default Border
+     بلا حدود افتراضية */
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   CTA Hover State
+   حالة المرور
+========================= */
+
+.cta:hover,
+.cta-btn:hover {
+
+  /* Scale Up
+     تكبير طفيف */
+  transform: scale(1.05);
+
+  /* Stronger Glow
+     توهج أقوى */
+  box-shadow: 0 0 35px var(--glow);
+}
+
+/* =========================
+   CTA Active State
+   حالة الضغط
+========================= */
+
+.cta:active,
+.cta-btn:active {
+
+  /* Slight Press Down
+     ضغط خفيف لأسفل */
+  transform: scale(0.97);
+
+  /* Weaker Glow
+     توهج أخف */
+  box-shadow: 0 0 10px var(--glow);
+}

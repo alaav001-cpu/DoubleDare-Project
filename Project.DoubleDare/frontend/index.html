@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ========================================
+       PAGE SETUP
+       إعدادات الصفحة الأساسية
+  ========================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoubleDare</title>
+  <link rel="icon" href="./assets/images/logo.svg">
+  <meta name="description" content="Experience the boldest flavor challenge with DoubleDare. Refresh your moment." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS File  -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body data-flavor="default" data-lang="en">
+
+  <!-- ========================================
+       NAVBAR (شريط التنقل)
+  ========================================= -->
+  <header id="navbar">
+    <div class="container navbar-container">
+
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <img src="./assets/images/logo.svg" alt="DoubleDare Logo">
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="nav-links">
+        <a href="#hero" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#flavors" data-en="Flavors" data-ar="النكهات">Flavors</a>
+        <a href="#benefits" data-en="About" data-ar="عن البراند">About</a>
+        <a href="#order" data-en="Order" data-ar="اطلب الآن">Order</a>
+      </nav>
+
+      <!-- Language Toggle Button -->
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle Language">
+        <div class="lang-circle">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </div>
+      </button>
+
+      <!-- Hamburger Menu Button (Mobile Only) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ========================================
+       HERO SECTION (القسم الرئيسي)
+  ========================================= -->
+  
+     <div class="container hero-content">
+      <div class="hero-visual">
+        <img class="hero-can" id="heroCan" src="./assets/images/can-default.png" alt="DoubleDare Can">
+      </div>
+
+      <h1 class="hero-title" data-en="Get More With DoubleDare" data-ar="اكتشف الجرأة مع DoubleDare">
+        Get More With DoubleDare
+      </h1>
+      <p class="hero-subtitle" data-en="Bold flavors. Zero compromise. Dare to taste." data-ar="نكهات جريئة. بدون تنازل. تجرأ على المذاق.">
+        Bold flavors. Zero compromise. Dare to taste.
+      </p>
+      <a href="#flavors" class="cta-btn" data-en="Explore Flavors" data-ar="اكتشف النكهات">
+        Explore Flavors
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       FLAVORS SECTION (قسم النكهات) - التصميم الجديد
+  ========================================= -->
+  <section id="flavors">
+    <div class="container">
+      
+      <!-- Grid View: شبكة النكهات -->
+      <div id="flavorsGrid" class="flavors-grid"></div>
+      
+      <!-- Detail View: صفحة تفاصيل المنتج - التصميم الجديد -->
+      <div id="detailView" class="detail-view view-hidden">
+        
+        <!-- زر العودة للشبكة -->
+        <button id="backToGridBtn" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="10 14 4 8 10 2"/>
+          </svg>
+          <span data-en="Back to Flavors" data-ar="العودة للنكهات">Back to Flavors</span>
+        </button>
+        
+        <div class="detail-page-wrapper">
+          
+          <!-- Background Glow Layers -->
+          <div class="glow-orb glow-orb--1"></div>
+          <div class="glow-orb glow-orb--2"></div>
+          
+          <!-- Main Grid -->
+          <div class="detail-main-grid">
+            
+            <!-- LEFT COLUMN: معلومات المنتج -->
+            <div class="detail-col-left">
+              
+              <!-- Flavor Title -->
+              <h1 id="detailTitle" class="detail-flavor-title">MALT & CARAMEL</h1>
+              
+              <!-- Ingredients -->
+              <p id="detailIngredients" class="detail-ingredients">
+                Carbonated Water, Natural Flavors, Citric Acid, Caffeine
+              </p>
+              
+              <!-- Nutrition Facts Table -->
+              <h2 class="detail-nutr-heading" data-en="NUTRITION FACTS" data-ar="القيم الغذائية">NUTRITION FACTS</h2>
+              
+              <table class="detail-nutr-table">
+                <thead>
+                  <tr>
+                    <th class="col-highlight">
+                      <span class="nt-label" data-en="Amount Per Serving" data-ar="لكل حصة">Amount Per Serving</span>
+                      <span class="nt-value" id="nutrCal">135</span>
+                    </th>
+                    <th>
+                      <span class="nt-label" data-en="Total Fat" data-ar="الدهون">Total Fat</span>
+                      <span class="nt-value" id="nutrFat">0g</span>
+                    </th>
+                    <th>
+                      <span class="nt-label" data-en="Sodium" data-ar="الصوديوم">Sodium</span>
+                      <span class="nt-value" id="nutrSodium">30</span>
+                    </th>
+                    <th>
+                      <span class="nt-label" data-en="Total Carbohydrate" data-ar="الكربوهيدرات">Total Carbohydrate</span>
+                      <span class="nt-value" id="nutrCarb">34</span>
+                    </th>
+                    <th>
+                      <span class="nt-label" data-en="Sugars" data-ar="السكريات">Sugars</span>
+                      <span class="nt-value" id="nutrSugar">34</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="pct-row">
+                    <td class="col-highlight"><span id="nutrCalPercent">0</span>%</td>
+                    <td><span id="nutrFatPercent">0</span>%</td>
+                    <td><span id="nutrSodiumPercent">2</span>%</td>
+                    <td><span id="nutrCarbPercent">11</span>%</td>
+                    <td><span id="nutrSugarPercent">0</span>%</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <p class="detail-nutr-footnote" data-en="Not a significant source of other nutrients.<br>*Percent Daily Values (DV) are based on a 2,000 calorie diet." data-ar="ليس مصدرًا مهمًا للمغذيات الأخرى.<br>*النسب اليومية مبنية على نظام 2000 سعرة حرارية.">
+                Not a significant source of other nutrients.<br>
+                *Percent Daily Values (DV) are based on a 2,000 calorie diet.
+              </p>
+              
+              <!-- Order Button -->
+              <button id="detailOrderBtn" class="detail-order-btn">
+                <span data-en="BUY NOW" data-ar="اطلب الآن">BUY NOW</span>
+              </button>
+              
+              <!-- Size Selector - THREE SIZES ONLY (200, 330, 500 ml) -->
+              <div class="detail-size-section">
+                <p class="detail-size-heading" data-en="SELECT SIZE" data-ar="اختر الحجم">SELECT SIZE</p>
+                <div class="detail-sizes-row flex items-end gap-5 flex-wrap" id="sizesRow">
+                  
+                  <!-- 200 ml / 200 مل -->
+                  <button class="detail-sz group py-2 px-1 flex flex-col items-center focus:outline-none transition-all duration-200" data-size="200">
+                    <svg width="18" height="32" viewBox="0 0 18 32" fill="currentColor" class="text-white/20 group-hover:text-white/50 transition-all duration-200">
+                      <rect x="6" y="0" width="6" height="2" rx="0.5" />
+                      <path d="M 6 2 L 6 6 Q 6 10 3 12 L 3 32 L 15 32 L 15 12 Q 12 10 12 6 L 12 2 Z" />
+                    </svg>
+                    <span class="detail-sz-label block text-[11px] mt-2 font-bold tracking-wider transition-colors duration-200">0.2 L</span>
+                  </button>
+
+                  <!-- 330 ml (can) / 330 مل (كانز) -->
+                  <button class="detail-sz group py-2 px-1 flex flex-col items-center focus:outline-none transition-all duration-200" data-size="330">
+                    <svg width="18" height="36" viewBox="0 0 18 36" fill="currentColor" class="text-white/20 group-hover:text-white/50 transition-all duration-200">
+                      <rect x="1" y="0" width="16" height="36" rx="3.5" />
+                      <line x1="3" y1="4" x2="15" y2="4" stroke="#000000" stroke-width="1" opacity="0.12" />
+                      <line x1="3" y1="32" x2="15" y2="32" stroke="#000000" stroke-width="1" opacity="0.12" />
+                    </svg>
+                    <span class="detail-sz-label block text-[11px] mt-2 font-bold tracking-wider transition-colors duration-200">0.33 L</span>
+                  </button>
+
+                  <!-- 500 ml / 500 مل -->
+                  <button class="detail-sz group py-2 px-1 flex flex-col items-center focus:outline-none transition-all duration-200" data-size="500">
+                    <svg width="18" height="48" viewBox="0 0 18 48" fill="currentColor" class="text-white/20 group-hover:text-white/50 transition-all duration-200">
+                      <rect x="6" y="0" width="6" height="2" rx="0.5" />
+                      <path d="M 6 2 L 6 6 Q 6 10 3 12 L 3 48 L 15 48 L 15 12 Q 12 10 12 6 L 12 2 Z" />
+                    </svg>
+                    <span class="detail-sz-label block text-[11px] mt-2 font-bold tracking-wider transition-colors duration-200">0.5 L</span>
+                  </button>
+                  
+                </div>
+              </div>
+              
+            </div>
+            <!-- end left column -->
+            
+            <!-- RIGHT COLUMN: صورة المنتج -->
+            <div class="detail-col-right">
+              
+              <!-- Product Image -->
+              <div class="detail-can-wrap">
+                <img src="./assets/images/can-watermelon.png" alt="Product Can" class="detail-can-img" id="detailProductImage">
+              </div>
+              
+              <!-- NOTE: Size Badge has been moved to bottom right of detail-page-wrapper -->
+              
+            </div>
+            <!-- end right column -->
+            
+          </div>
+          <!-- end detail-main-grid -->
+          
+          <!-- ========================================
+               SIZE BADGE - NEW POSITION (bottom right of detail view)
+               مربع حجم الحصة  صفحة التفاصيل
+          ========================================= -->
+          <div class="detail-size-badge">
+            <span class="detail-sb-value" id="sbValue">330 ml</span>
+            <span class="detail-sb-label" data-en="Serving Size" data-ar="حجم الحصة">Serving Size</span>
+            <div class="detail-sb-divider"></div>
+            <span class="detail-sb-srv" data-en="1 serving per container" data-ar="حصة واحدة في العبوة">1 serving per container</span>
+          </div>
+          
+        </div>
+        <!-- end detail-page-wrapper -->
+        
+      </div>
+      <!-- end detail view -->
+      
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       BENEFITS SECTION (قسم المميزات)
+  ========================================= -->
+  <section id="benefits">
+    <div class="container">
+      <h2 class="section-title" data-en="Why DoubleDare" data-ar="ليه DoubleDare">
+        Why DoubleDare
+      </h2>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3 data-en="Bold Flavor" data-ar="نكهة جريئة">Bold Flavor</h3>
+          <p data-en="Intense taste that dares to be different." data-ar="طعم قوي يتحدى أن يكون مختلف.">
+            Intense taste that dares to be different.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">💧</div>
+          <h3 data-en="Natural Refreshment" data-ar="انتعاش طبيعي">Natural Refreshment</h3>
+          <p data-en="No artificial colors or preservatives." data-ar="بدون ألوان أو مواد حافظة صناعية.">
+            No artificial colors or preservatives.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🏆</div>
+          <h3 data-en="Premium Quality" data-ar="جودة فائقة">Premium Quality</h3>
+          <p data-en="Crafted with real fruit extracts." data-ar="مصنوع من مستخلصات فواكه حقيقية.">
+            Crafted with real fruit extracts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       ORDER SECTION (قسم الطلب)
+  ========================================= -->
+  <section id="order">
+
+    <!-- Background Layers -->
+    <div class="order-bg-layer order-bg--glows">
+      <div class="glow-orb glow-orb--large"></div>
+      <div class="glow-orb glow-orb--medium"></div>
+      <div class="glow-orb glow-orb--small"></div>
+      <div class="glow-orb glow-orb--medium"></div>
+      <div class="glow-orb glow-orb--small"></div>
+    </div>
+
+    <div class="order-bg-layer order-bg--particles">
+      <div class="particle particle--tiny"></div>
+      <div class="particle particle--small"></div>
+      <div class="particle particle--medium"></div>
+      <div class="particle particle--tiny"></div>
+      <div class="particle particle--small"></div>
+      <div class="particle particle--medium"></div>
+      <div class="particle particle--tiny"></div>
+      <div class="particle particle--small"></div>
+      <div class="particle particle--medium"></div>
+      <div class="particle particle--tiny"></div>
+      <div class="particle particle--small"></div>
+      <div class="particle particle--medium"></div>
+      <div class="particle particle--tiny"></div>
+      <div class="particle particle--small"></div>
+      <div class="particle particle--medium"></div>
+    </div>
+
+    <div class="order-bg-layer order-bg--circles">
+      <div class="float-circle float-circle--xl"></div>
+      <div class="float-circle float-circle--lg"></div>
+      <div class="float-circle float-circle--md"></div>
+      <div class="float-circle float-circle--lg"></div>
+      <div class="float-circle float-circle--md"></div>
+      <div class="float-circle float-circle--sm"></div>
+      <div class="float-circle float-circle--md"></div>
+      <div class="float-circle float-circle--lg"></div>
+      <div class="float-circle float-circle--xl"></div>
+      <div class="float-circle float-circle--sm"></div>
+      <div class="float-circle float-circle--md"></div>
+      <div class="float-circle float-circle--sm"></div>
+    </div>
+
+    <div class="order-bg-layer order-bg--noise"></div>
+    <div class="order-bg-layer order-bg--vignette"></div>
+
+    <div class="container">
+      <h2 class="order-title" data-en="ORDER NOW" data-ar="اطلب الآن">ORDER NOW</h2>
+
+      <div class="order-card">
+        <form id="orderForm">
+
+          <div class="form-group">
+            <label class="form-label" for="orderName" data-en="Name" data-ar="الاسم">Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="orderName" name="name"
+                data-en-placeholder="Enter your full name"
+                data-ar-placeholder="اكتب اسمك الكامل"
+                placeholder="Enter your full name" required />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderPhone" data-en="Phone" data-ar="رقم الموبايل">Phone</label>
+            <div class="input-wrapper">
+              <input type="tel" id="orderPhone" name="phone"
+                data-en-placeholder="01xxxxxxxxx"
+                data-ar-placeholder="01xxxxxxxxx"
+                placeholder="01xxxxxxxxx" required />
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orderAddress" data-en="Address" data-ar="العنوان">Address</label>
+            <div class="input-wrapper">
+              <textarea id="orderAddress" name="address"
+                data-en-placeholder="Enter your address in detail"
+                data-ar-placeholder="اكتب عنوانك بالتفصيل"
+                placeholder="Enter your address in detail" required></textarea>
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+              </svg>
+            </div>
+          </div>
+
+          <button type="submit" class="whatsapp-btn">
+            <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12l-8-8v5H4v6h8v5z" />
+            </svg>
+            <span data-en="Order via WhatsApp" data-ar="اطلب عبر واتساب">Order via WhatsApp</span>
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       FOOTER
+  ========================================= -->
+  <footer id="footer">
+    <div class="footer-inner">
+
+      <div class="footer-top">
+        <a href="#hero" class="footer-logo">Double<span>Dare</span></a>
+        <p class="footer-tagline">Bold Flavors. Zero Limits.</p>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-columns">
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Site Map</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#flavors">Flavors</a></li>
+            <li><a href="#benefits">About</a></li>
+            <li><a href="#order">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Contact Us</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <a href="mailto:hi@doubledare.com">hi@doubledare.com</a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.21 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a href="tel:+201100081574">+20 100 123 4567</a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>القاهرة، مصر</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Follow Us</h3>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                <path d="m10 15 5-3-5-3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="X Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4l16 16M4 20L20 4" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© <span id="current-year">2026</span> DoubleDare. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ========================================
+       SCRIPTS & LIBRARIES
+  ========================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="./js/utils/helpers.js"></script>
+  <script type="module" src="./js/core/app.js"></script>
+
+</body>
+
+</html>

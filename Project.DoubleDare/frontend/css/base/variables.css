@@ -1,0 +1,49 @@
+/* =========================
+   CSS Variables
+   متغيرات التصميم
+========================= */
+
+:root {
+  /* Fixed Background
+     الخلفية الثابتة */
+  --bg-color: #0a0a0a;
+
+  /* Typography
+     الخطوط */
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Core Colors
+     الألوان الأساسية */
+  --text-color: #ffffff;
+  --text-muted: #a0a0a0;
+  --accent-color: #00d4ff;
+  --accent-hover: #00b8e6;
+
+  /* Dynamic Flavor Colors
+     ألوان النكهات الديناميكية */
+  --flavor-caramel: #c68e17;
+  --flavor-malt: #d4af37;
+  --flavor-pinacolada: #e5e7eb;
+  --flavor-lemon-mint: #22c55e;
+  --flavor-watermelon: #ff3366;
+  --flavor-grape: #6b21a8;
+  --flavor-lemon-mastic: #38bdf8;
+  --flavor-pomegranate: #be123c;
+  --flavor-tangerine: #f97316;
+  --flavor-default: #00d4ff;
+
+  /* Spacing & Layout
+     المسافات والتخطيط */
+  --container-width: 1200px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Transitions & Animations
+     تأثيرات الحركة */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}

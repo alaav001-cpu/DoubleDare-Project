@@ -1,0 +1,287 @@
+/* =========================
+   Order Section Base
+   أساس قسم الطلب
+========================= */
+#order {
+  position: relative;
+  padding: 80px 0;
+  background: var(--bg-color);
+  overflow: hidden;
+}
+
+/* =========================
+   Background Layer System
+   نظام طبقات الخلفية
+========================= */
+.order-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.order-bg--glows    { z-index: 1; }
+.order-bg--particles { z-index: 2; }
+.order-bg--circles  { z-index: 3; }
+.order-bg--noise    { z-index: 4; opacity: 0.025; }
+.order-bg--vignette { z-index: 5; }
+
+/* =========================
+   Glow Orbs - إضاءة ضبابية ديناميكية
+========================= */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  will-change: transform, opacity;
+}
+
+.glow-orb--large {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--flavor-glow, rgba(0, 212, 255, 0.1)) 0%, transparent 70%);
+  animation: orbFloat 25s ease-in-out infinite;
+}
+
+.glow-orb--medium {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--flavor-glow, rgba(0, 212, 255, 0.08)) 0%, transparent 70%);
+  animation: orbFloat 18s ease-in-out infinite;
+}
+
+.glow-orb--small {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--flavor-glow, rgba(0, 212, 255, 0.12)) 0%, transparent 70%);
+  animation: orbFloat 12s ease-in-out infinite;
+}
+
+.glow-orb:nth-child(1) { top: -15%; right: -5%; animation-delay: 0s; }
+.glow-orb:nth-child(2) { bottom: -20%; left: -10%; animation-delay: -8s; }
+.glow-orb:nth-child(3) { top: 40%; left: 30%; animation-delay: -16s; }
+.glow-orb:nth-child(4) { top: 60%; right: 20%; animation-delay: -5s; }
+.glow-orb:nth-child(5) { bottom: 30%; left: 50%; animation-delay: -12s; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; } 
+  25% { transform: translate(60px, -40px) scale(1.15); opacity: 0.10; } 
+  50% { transform: translate(-30px, 50px) scale(0.95); opacity: 0.8; }
+  75% { transform: translate(40px, 20px) scale(1.05); opacity: 0.9; }
+}
+
+/* =========================
+   Floating Particles - نقاط ضوئية
+========================= */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--flavor-glow, rgba(0, 212, 255, 0.5));
+  will-change: transform, opacity;
+}
+
+.particle--tiny  { width: 2px; height: 2px; opacity: 0.3; animation: particleDrift 30s linear infinite; }
+.particle--small { width: 3px; height: 3px; opacity: 0.4; animation: particleDrift 25s linear infinite; }
+.particle--medium { width: 4px; height: 4px; opacity: 0.5; box-shadow: 0 0 6px var(--flavor-glow, rgba(0, 212, 255, 0.5)); animation: particleDrift 20s linear infinite; }
+
+.particle:nth-child(1)  { top: 10%; left: 15%; animation-delay: 0s; }
+.particle:nth-child(2)  { top: 25%; left: 80%; animation-delay: -5s; }
+.particle:nth-child(3)  { top: 45%; left: 40%; animation-delay: -10s; }
+.particle:nth-child(4)  { top: 70%; left: 65%; animation-delay: -15s; }
+.particle:nth-child(5)  { top: 85%; left: 25%; animation-delay: -20s; }
+.particle:nth-child(6)  { top: 15%; left: 55%; animation-delay: -3s; }
+.particle:nth-child(7)  { top: 55%; left: 10%; animation-delay: -8s; }
+.particle:nth-child(8)  { top: 35%; left: 90%; animation-delay: -13s; }
+.particle:nth-child(9)  { top: 75%; left: 45%; animation-delay: -18s; }
+.particle:nth-child(10) { top: 5%; left: 70%; animation-delay: -23s; }
+.particle:nth-child(11) { top: 60%; left: 75%; animation-delay: -6s; }
+.particle:nth-child(12) { top: 90%; left: 50%; animation-delay: -11s; }
+.particle:nth-child(13) { top: 20%; left: 30%; animation-delay: -16s; }
+.particle:nth-child(14) { top: 50%; left: 60%; animation-delay: -21s; }
+.particle:nth-child(15) { top: 80%; left: 85%; animation-delay: -26s; }
+
+@keyframes particleDrift {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+/* =========================
+   Floating Circles - دوائر هندسية
+========================= */
+.float-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--flavor-border, rgba(0, 212, 255, 0.12));
+  background: linear-gradient(135deg, var(--flavor-fill, rgba(0, 212, 255, 0.03)) 0%, transparent 60%);
+  will-change: transform;
+}
+
+.float-circle--xl { width: 350px; height: 350px; animation: circleFloat 25s ease-in-out infinite; }
+.float-circle--lg { width: 250px; height: 250px; animation: circleFloat 18s ease-in-out infinite; }
+.float-circle--md { width: 180px; height: 180px; animation: circleFloat 12s ease-in-out infinite; }
+.float-circle--sm { width: 120px; height: 120px; animation: circleFloat 15s ease-in-out infinite; }
+
+.float-circle:nth-child(1)  { top: 5%;  left: 5%;  animation-delay: 0s; }
+.float-circle:nth-child(2)  { top: 55%; right: 3%; animation-delay: -4s; }
+.float-circle:nth-child(3)  { bottom: 10%; left: 15%; animation-delay: -8s; }
+.float-circle:nth-child(4)  { top: 20%; right: 25%; animation-delay: -12s; }
+.float-circle:nth-child(5)  { bottom: 25%; left: 40%; animation-delay: -16s; }
+.float-circle:nth-child(6)  { top: 40%; left: 8%; animation-delay: -2s; }
+.float-circle:nth-child(7)  { top: 10%; right: 40%; animation-delay: -6s; }
+.float-circle:nth-child(8)  { bottom: 35%; right: 15%; animation-delay: -10s; }
+.float-circle:nth-child(9)  { top: 65%; left: 2%; animation-delay: -14s; }
+.float-circle:nth-child(10) { top: 30%; left: 55%; animation-delay: -18s; }
+.float-circle:nth-child(11) { bottom: 5%; right: 30%; animation-delay: -22s; }
+.float-circle:nth-child(12) { top: 75%; right: 50%; animation-delay: -26s; }
+
+@keyframes circleFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.15; }
+  25% { transform: translate(30px, -50px) rotate(90deg); opacity: 0.35; }
+  50% { transform: translate(-20px, 30px) rotate(180deg); opacity: 0.25; }
+  75% { transform: translate(40px, 15px) rotate(270deg); opacity: 0.3; }
+}
+
+/* =========================
+   Noise Texture - ملمس حبيبي
+========================= */
+.order-bg--noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   Vignette - تدرج حواف
+========================= */
+.order-bg--vignette {
+  background: radial-gradient(ellipse at center, transparent 0%, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+
+/* =========================
+   Content Above Background
+   المحتوى فوق الخلفية
+========================= */
+#order .container {
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+   Order Card & Form Styles
+   (نفس الكود السابق للفورم والزرار)
+========================= */
+.order-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 42px;
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+}
+
+.order-card {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.form-group { margin-bottom: 24px; }
+
+.form-label {
+  display: block;
+  text-align: right;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+}
+
+.input-wrapper { position: relative; }
+
+.input-wrapper input,
+.input-wrapper textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: right;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input { height: 52px; padding: 0 45px 0 16px; }
+
+.input-wrapper textarea {
+  height: 120px;
+  resize: none;
+  padding: 16px 45px 16px 16px;
+  line-height: 1.5;
+}
+
+.input-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  fill: var(--text-muted);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: fill 0.3s ease;
+}
+
+.input-wrapper textarea + .input-icon { top: 18px; transform: none; }
+
+.input-wrapper input::placeholder,
+.input-wrapper textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.input-wrapper input:focus,
+.input-wrapper textarea:focus {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.input-wrapper input:focus + .input-icon,
+.input-wrapper textarea:focus + .input-icon {
+  fill: var(--accent-color);
+}
+
+/* Dynamic Direction */
+body[data-lang="en"] .input-wrapper input,
+body[data-lang="en"] .input-wrapper textarea {
+  direction: ltr; text-align: left; padding-left: 45px; padding-right: 16px;
+}
+body[data-lang="en"] .input-icon { left: 16px; right: auto; }
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  width: 100%; padding: 16px; margin-top: 8px;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+  border: none; border-radius: 12px; color: #fff;
+  font-family: var(--font-body); font-size: 16px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(0, 212, 255, 0.25);
+}
+.whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(0, 212, 255, 0.4); }
+.whatsapp-btn svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+.arrow-icon { order: -1; transition: transform 0.3s ease; }
+.whatsapp-btn:hover .arrow-icon { transform: translateX(-4px); }
+.wa-icon { order: 1; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .order-card { padding: 24px; }
+  .order-title { font-size: 32px; }
+}

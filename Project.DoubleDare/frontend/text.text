@@ -1,0 +1,59 @@
+double-dare/
+│
+├──backend/
+│
+├──frontend/
+│ 
+├── index.html
+│
+├── css/
+│   │
+│   ├── base/
+│   │   ├── reset.css
+│   │   ├── variables.css
+│   │   └── typography.css
+│   │
+│   ├── layout/
+│   │   ├── navbar.css
+│   │   ├── hero.css
+│   │   ├── flavors.css
+│   │   ├── benefits.css
+│   │   ├── showcase.css
+│   │   ├── order.css
+│   │   └── footer.css
+│   │
+│   ├── components/
+│   │   ├── buttons.css
+│   │   ├── cards.css
+│   │   └── forms.css
+│   │
+│   └── main.css
+│
+├── js/
+│   ├── core/
+│   │   └── app.js
+│   │
+│   ├── modules/
+│   │   ├── language.js
+│   │   ├── flavors.js
+│   │   ├── order.js
+│   │   ├── animations.js
+│   │   └── navbar.js
+│   │
+│   ├── data/
+│   │   └── flavors.js
+│   │
+│   └── utils/
+│       └── helpers.js
+│
+│
+│
+├── assets/
+│   │
+│   ├── images/
+│   ├── icons/
+│   └── videos/
+│
+└── libs/
+    └── gsap/
+

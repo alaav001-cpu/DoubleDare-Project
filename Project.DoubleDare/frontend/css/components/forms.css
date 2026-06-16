@@ -1,0 +1,73 @@
+/* =========================
+   Forms Component
+   مكون الفورمات
+========================= */
+
+/* ─────────────────────────────────────────
+   WHERE / بيتحط فين؟
+   📁 css/components/forms.css
+───────────────────────────────────────── */
+
+/* =========================
+   Input & Textarea Base
+   الشكل الأساسي للإدخال
+========================= */
+
+input,
+textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 14px;
+
+  /* Glass Style
+     تأثير الزجاج */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text);
+
+  font-size: 1rem;
+
+  transition: var(--transition);
+}
+
+/* =========================
+   Input Focus State
+   حالة التركيز على الحقل
+========================= */
+
+/* ─────────────────────────────────────────
+   HOW IT WORKS / كيف يشتغل
+
+   لما المستخدم بيضغط على الحقل
+   border بيتغير للون النكهة الحالية
+   وبيظهر glow خفيف حواليه
+───────────────────────────────────────── */
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 25%, transparent);
+}
+
+/* =========================
+   Placeholder Text
+   نص الـ placeholder
+========================= */
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text);
+  opacity: 0.35;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   Textarea Specific
+   خصائص الـ textarea
+========================= */
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
